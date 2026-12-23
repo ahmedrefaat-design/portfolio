@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahmed Refaat | Senior Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--l:#c8f91e;--c:#151515;--m:#a8a8a8}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#0a0a0a radial-gradient(#ffffff14 1px,transparent 1px) 0 0/18px 18px;color:#fff;font:17px/1.6 'Inter',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}.w{max-width:1040px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;padding:22px 0;gap:16px;flex-wrap:wrap}nav a{text-decoration:none;margin-left:20px}nav b{font-size:1.3rem}
+header{text-align:center;padding:60px 0 80px;background:radial-gradient(ellipse at top,#ffffff24,transparent 60%)}
+.sel{position:relative;border:1px dashed #aaa;padding:48px 16px}
+.sel i{position:absolute;width:11px;height:11px;background:var(--l)}
+.sel i:nth-of-type(1){left:-6px;top:-6px}.sel i:nth-of-type(2){right:-6px;top:-6px}
+.sel i:nth-of-type(3){left:-6px;bottom:-6px}.sel i:nth-of-type(4){right:-6px;bottom:-6px}
+h1{font-size:clamp(3.4rem,14vw,9.5rem);line-height:1.05;font-weight:800;letter-spacing:-.04em;background:linear-gradient(#fff 40%,#777);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{font-size:1.2rem}
+.b{display:inline-block;background:var(--l);color:#000;border-radius:40px;padding:11px 26px;text-decoration:none;font-weight:600;margin-top:28px}
+section{padding:60px 0;border-top:1px solid #ffffff22}
+h2{color:var(--l);font-size:2rem;margin-bottom:22px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}
+.card{background:var(--c);border:1px solid #ffffff1f;border-radius:22px;padding:28px;margin-bottom:20px}
+.me{aspect-ratio:4/5;display:grid;place-items:center;color:var(--m);padding:0}
+.me img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{background:var(--c);border:1px solid #ffffff2e;border-radius:12px;padding:8px 18px}
+.num{display:flex;flex-wrap:wrap;gap:18px 30px}
+.num div{display:flex;align-items:center}.num b{font-size:4rem;line-height:1}
+.num span{background:var(--l);color:#000;border-radius:8px;padding:2px 12px;margin-left:-6px}
+.f{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.f button{background:none;color:#fff;border:1px solid #ffffff55;border-radius:30px;padding:6px 18px;font:inherit;cursor:pointer}
+.f button[aria-pressed=true]{background:var(--l);border-color:var(--l);color:#000}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+figure{background:var(--c);border:1px solid #ffffff1f;border-radius:18px;overflow:hidden}figure:hover{border-color:var(--l)}
+.ph{aspect-ratio:4/5;display:grid;place-items:center;color:var(--m)}.ph img{width:100%;height:100%;object-fit:cover}
+figcaption{padding:12px 16px}
+ul{padding-left:20px;margin-top:12px}
+#contact{text-align:center}
+</style></head><body>
+<div class="w">
+<nav><b>Ahmed Refaat</b><span><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></span></nav>
+<header><div class="sel"><i></i><i></i><i></i><i></i><p>Senior graphic designer</p><h1>Portfolio</h1><p>Social media, branding and print. 7 years of experience.</p></div>
+<a class="b" href="#work">See my work</a></header>
+
+<section id="about" class="two"><div>
+<div class="card"><h2>About me</h2><p>I’m Ahmed Refaat. I design social media content, brand identities and print materials. GCC work includes:</p>
+<ul><li>KACST</li><li>Aldaman Works</li><li>Al-Arabi SC, Kuwait</li><li>HOBX, Qatar</li></ul>
+<a class="b" href="cv.pdf" download>Download CV</a></div>
+<div class="chips"><span>Photoshop</span><span>Illustrator</span></div></div>
+<div class="sel"><i></i><i></i><i></i><i></i><div class="me"><img src="me.jpg" alt="Ahmed Refaat" onerror="this.replaceWith('Add me.jpg')"></div></div></section>
+
+<section><h2>Services</h2><div class="num">
+<div><b>1</b><span>Social media design</span></div><div><b>2</b><span>Brand identity</span></div><div><b>3</b><span>Print design</span></div></div></section>
+
+<section id="work"><h2>Work</h2><div class="f" id="f"></div><div class="g" id="g"></div></section>
+
+<section id="contact"><h2>Contact</h2>
+<p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+<p>WhatsApp: <a href="https://wa.me/200000000000">+20 000 000 0000</a></p></section>
+</div>
+<script>
+// ضيف شغلك هنا: [القسم, اسم المشروع, مسار الصورة]
+const works=[
+['Social media','Project name','images/1.jpg'],
+['Social media','Project name','images/2.jpg'],
+['Branding','Project name','images/3.jpg'],
+['Branding','Project name','images/4.jpg'],
+['Print','Project name','images/5.jpg'],
+['Print','Project name','images/6.jpg']];
+function show(c){
+g.innerHTML=works.filter(w=>c=='All'||w[0]==c).map(w=>`<figure><div class="ph"><img src="${w[2]}" alt="${w[1]}" onerror="this.replaceWith('Add ${w[2]}')"></div><figcaption>${w[1]}, ${w[0]}</figcaption></figure>`).join('');
+f.innerHTML=['All','Social media','Branding','Print'].map(n=>`<button aria-pressed="${n==c}" onclick="show('${n}')">${n}</button>`).join('')}
+show('All')
+</script></body></html>
