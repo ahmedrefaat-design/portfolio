@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahmed Refaat | Senior Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#171717;--p:#e4e2df;--r:#f0432f}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--p);color:var(--k);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}.w{max-width:1000px;margin:auto;padding:0 20px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.15}
+header{background:var(--k);color:#fff;text-align:center;padding:50px 0 100px;clip-path:polygon(0 0,100% 0,100% 94%,91% 97%,83% 94%,72% 98%,63% 95%,51% 99%,42% 95%,30% 98%,21% 94%,10% 97%,0 95%)}
+header p{font-size:1.3rem;font-weight:600}
+h1{font-size:clamp(4rem,19vw,13rem);line-height:1}
+.tape{display:inline-block;background:var(--r);padding:4px 24px;transform:rotate(-3deg);box-shadow:8px 8px 0 #fff;font-weight:800}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;padding-top:30px;padding-bottom:50px}
+h2{font-size:2rem;margin:24px 0 8px}
+ul{list-style:none;padding:0}li{margin-bottom:8px}li b{display:block}li span{color:#c22d1b;font-size:.85rem;font-weight:600}
+.me{background:var(--r);border-radius:140px 16px 16px 16px;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;color:#fff}
+.me img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--k);color:#fff;border-radius:8px;padding:4px 14px;font-weight:600}
+.work{background:var(--r);border-radius:36px;padding:28px 20px}
+.f{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.f button{border:0;border-radius:30px;padding:8px 20px;font:800 .95rem Inter,sans-serif;cursor:pointer;background:#fff;color:var(--k)}
+.f button[aria-pressed=true]{background:var(--k);color:#fff}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+figure{background:#fff;padding:8px;transform:rotate(-2deg);box-shadow:0 10px 24px #0005}figure:nth-child(even){transform:rotate(2deg)}
+.ph{aspect-ratio:4/5;display:grid;place-items:center;background:var(--p)}.ph img{width:100%;height:100%;object-fit:cover}
+figcaption{font-weight:600;padding-top:6px}
+footer{background:var(--k);color:#fff;text-align:center;padding:40px 20px;margin-top:60px}
+.b{display:inline-block;background:var(--r);color:#fff;border-radius:30px;padding:10px 24px;margin:8px;text-decoration:none;font-weight:800}
+.hero{display:block;width:min(340px,75%);margin:0 auto -30px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}header h1{position:relative}
+</style></head><body>
+<header><div class="w"><img class="hero" src="me.png" alt="Ahmed Refaat"><p>Ahmed Refaat</p><h1>Portfolio</h1><p class="tape">Senior Graphic Designer</p></div></header>
+<main class="w">
+<div class="two">
+<div><h2>About me</h2><p>Senior graphic designer with 7 years of experience in social media, branding, print and digital marketing. I create visuals that support brand goals and marketing campaigns, for agencies, businesses and freelance clients.</p>
+<h2>GCC work</h2><p>KACST, Aldaman Works, Al-Arabi SC (Kuwait), HOBX (Qatar)</p>
+<h2>Programs</h2><div class="chips" id="p"></div>
+<h2>Languages</h2><p>Arabic (native), English (intermediate, B1)</p></div>
+
+<div><h2>Experience</h2><ul id="x"></ul></div>
+<div><h2>Courses</h2><ul id="c"></ul></div></div>
+<section class="work" id="work"><div class="f" id="f"></div><div class="g" id="g"></div></section>
+</main>
+<footer><h2>Let’s work together</h2><a class="b" href="mailto:arefaat2644@gmail.com">arefaat2644@gmail.com</a><a class="b" href="https://wa.me/201028635553">WhatsApp</a><a class="b" href="https://drive.google.com/file/d/1fONZ32IF_Ji96BYpvu9bWr0PAQHMzyIw/view?usp=drive_link">Full portfolio</a><a class="b" href="cv.pdf" download>Download CV</a></footer>
+<script>
+const $=i=>document.getElementById(i);
+const list=(i,a)=>$(i).innerHTML=a.map(([t,s,d])=>`<li><b>${t}</b>${s} <span>${d}</span></li>`).join('');
+$('p').innerHTML='Photoshop,Illustrator,InDesign,Lightroom,Premiere Pro,After Effects,Adobe XD,Blender'.split(',').map(n=>`<span>${n}</span>`).join('');
+list('x',[['Servocom Marketing Agency','Senior Graphic Designer','2023 to present'],['3tech','Freelance Graphic Designer','2022 to present'],['Peacock Business Solutions','Senior Graphic Designer','2020 to 2022'],['Light UP','Freelance Graphic Designer','2020 to 2022'],['Dahab AD','Junior Graphic Designer','2019 to 2022'],['United Toys','Junior Graphic Designer','2019 to present'],['Resala Charity','Volunteer Graphic Designer','2019 to 2020'],['Khayal Printing Services','Junior Graphic Designer','2018']]);
+list('c',[['3D Modeling with Blender','Online','2024'],['Digital Marketing Diploma','Elmentor','2023'],['Motion Graphics Course','Motion Camp','2022'],['Social Media Design Workshop','Designesta','2020'],['Graphic Design Diploma','Russian Culture Center','2018']]);
+// ضيف شغلك هنا: [القسم, اسم المشروع, مسار الصورة]
+const works=[['Social media','Aldaman Works: Car insurance','images/1.jpg'],['Social media','Aldaman Works: Your choice matters','images/2.jpg'],['Social media','Aldaman Works: The journey starts here','images/3.jpg'],['Social media','Aldaman Works: Maintenance care','images/4.jpg'],['Social media','Aldaman Works: Your special occasion','images/5.jpg'],['Social media','Aldaman Works: Winter family trip','images/6.jpg'],['Social media','Aldaman Works: Eid Mubarak','images/7.jpg'],['Social media','Aldaman Works: Kia Sonet offer','images/8.jpg']];
+function show(c){
+$('g').innerHTML=works.filter(w=>c=='All'||w[0]==c).map(w=>`<figure><div class="ph"><img src="${w[2]}" alt="${w[1]}" onerror="this.replaceWith('Add ${w[2]}')"></div><figcaption>${w[1]}</figcaption></figure>`).join('');
+$('f').innerHTML=['All',...new Set(works.map(w=>w[0]))].map(n=>`<button aria-pressed="${n==c}" onclick="show('${n}')">${n}</button>`).join('')}
+show('All')
+</script></body></html>
