@@ -30,6 +30,18 @@ footer{background:var(--k);color:#fff;text-align:center;padding:40px 20px;margin
 .b{display:inline-block;background:var(--r);border-radius:30px;padding:10px 24px;margin:8px;text-decoration:none;font-weight:800}
 @media(max-width:780px){.cols{grid-template-columns:1fr}.me{order:-1}.g{grid-template-columns:1fr 1fr;gap:14px;padding:24px 14px}}
 .sub button{background:#fff;text-transform:none;font-weight:600}.g{align-items:center;align-content:start}figure img{width:100%;display:block}.g.one{grid-template-columns:1fr}.g.one figure{transform:none}
+#intro{position:fixed;inset:0;z-index:50;background:var(--k);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+#intro img{height:min(55vh,430px);animation:up .9s both}
+#intro b{font:clamp(2.6rem,11vw,6rem)/1.2 Anton,sans-serif;text-transform:uppercase;animation:up .8s .7s both}
+#intro span{background:var(--r);padding:4px 18px;font-weight:800;animation:up .8s 1.2s both}
+#intro.out{transform:translateY(-100%)}
+@keyframes up{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+.wait header .box>*{opacity:0}
+header .box>*{animation:up .8s both}header h1{animation-delay:.15s}header .year{animation-delay:.3s}header p.tape{animation-delay:.45s}
+.rv{opacity:0;translate:0 45px;transition:opacity .7s,translate .7s}.rv.on{opacity:1;translate:0 0}
+figure{transition:opacity .7s,translate .7s,scale .3s,rotate .3s}figure:hover{scale:1.06;z-index:2}
+.b,.f button{transition:scale .2s}.b:hover,.f button:hover{scale:1.08}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="box"><p class="name">Ahmed Refaat</p><h1>Portfolio</h1><p class="year">2026</p><p class="tape">Senior Graphic Designer</p></div></header>
 <main class="w"><div class="cols">
@@ -58,4 +70,20 @@ $('g').innerHTML=list.map(w=>`<figure><img src="${w[2]}" alt="${w[1]} design"></
 function pick(t){tab=t;show()}
 function client(c){cl=c;show()}
 show()
+</script><script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.08});
+const watch=q=>document.querySelectorAll(q).forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*.1+'s';io.observe(el);el.addEventListener('transitionend',()=>el.style.transitionDelay='0s',{once:true})});
+const draw=window.show;window.show=function(){draw();watch('#g figure')};
+function start(){document.body.classList.remove('wait');watch('.cols>div,#work .f,footer>*,#g figure')}
+let seen=false;try{seen=sessionStorage.getItem('intro')==='1';sessionStorage.setItem('intro','1')}catch(e){}
+if(seen){start();return}
+document.body.classList.add('wait');
+const d=document.createElement('div');d.id='intro';
+d.innerHTML='<img alt="" src="'+document.querySelector('.me img').src+'"><b>Ahmed Refaat</b><span>Senior Graphic Designer</span>';
+document.body.appendChild(d);
+let done=false;function end(){if(done)return;done=true;d.classList.add('out');start();setTimeout(()=>d.remove(),900)}
+d.onclick=end;setTimeout(end,3000);
+})();
 </script></body></html>
